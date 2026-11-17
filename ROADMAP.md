@@ -1,0 +1,37 @@
+# roadmap · prova do meu código
+
+> o que vem depois do protótipo do sem2. ordem ainda não decidida.
+
+## UI de rotulagem (ideia do aluno, 17/11)
+
+- a IA gera perguntas, respostas de aluno e a classificação proposta;
+- o aluno marca a classificação como certa ou corrige;
+- talvez uma escala para "parcial" (parcial mais certo vs. mais errado; ex.: #8
+  abaixo do #11 no teste de 17/11). a Laya tem o tipo `score`, com níveis em
+  ordem, além do `choice`.
+- o que sai daí vira dado rotulado para o fine-tuning, com uma parte guardada
+  só para teste.
+
+## juiz (Laya)
+
+- fine-tuning com respostas rotuladas; curva de aprendizado (50, 100, 200, 400
+  exemplos) para achar quantos bastam.
+- teste de 17/11, sem fine-tuning: 3 de 12 certos; chaves em pt e em en deram
+  igual; 5 dos 9 erros não foram para o professor (ex.: resposta completa
+  julgada "errado" com 93% de confiança).
+
+## trecho → conceito
+
+- teste de 17/11 no backend do quitto (30 funções), sem fine-tuning: a Laya
+  marcou quase todos os 12 tópicos em quase todas as funções (inútil assim); as
+  regras na árvore acertaram a maior parte, mas deram um falso positivo
+  (`normalize` chama `unicodedata.normalize` e foi marcada como recursão).
+
+## cliente web pelo celular (ideia de 17/11)
+
+- página web mobile-first: o aluno grava no celular, envia, e o resultado
+  aparece no celular. começo do cliente do flx (web primeiro, Android depois).
+- acesso de fora de casa pelo Tailscale (rede privada só entre os aparelhos do
+  aluno); não expor a página na internet aberta.
+- até lá, a demo usa o Google Drive: grava no celular, salva na pasta
+  sincronizada, roda o comando pelo remote desktop.

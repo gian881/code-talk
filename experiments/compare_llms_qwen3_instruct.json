@@ -1,0 +1,8 @@
+{
+  "qwen3:4b-instruct": {
+    "question": "O que acontece se o valor de n for 0 na função fatorial?\n\nResposta esperada: Se n for 0, a função retorna 1, pois o fatorial de 0 é definido como 1, o que serve como caso base para parar a recursão.",
+    "follow_up": "E por que o valor de n nunca chega a 0 nessa situação?",
+    "seconds_question": 18.5,
+    "seconds_follow_up": 3.5
+  }
+}
