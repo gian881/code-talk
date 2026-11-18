@@ -35,3 +35,14 @@
   aluno); não expor a página na internet aberta.
 - até lá, a demo usa o Google Drive: grava no celular, salva na pasta
   sincronizada, roda o comando pelo remote desktop.
+
+## seguimento quando a resposta está completa (18/11)
+
+- limite do prompt v2: quem acerta tudo recebe uma pergunta repetida (o modelo
+  inventa um buraco e pergunta de novo sobre a pilha).
+- v3 (regra "se completa, vá além" com exemplo) e v4 (linha "Faltou: ... ou
+  NADA") pioraram com o Qwen3-4B instruct: copia o exemplo, nunca diz NADA e
+  erra o alvo nas parciais. voltou o v2.
+- conserto previsto: o veredito da Laya escolhe o caminho (certo → pergunta que
+  vai além; parcial/errado → o que faltou), depois do fine-tuning; ou um modelo
+  maior.
