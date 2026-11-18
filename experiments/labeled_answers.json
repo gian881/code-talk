@@ -1,0 +1,103 @@
+{
+  "note": "respostas sintéticas (geradas por um agente em 17/11) com os rótulos revisados pelo aluno; a pergunta é a FACTORIAL de question.py. Laya sem fine-tuning acertou 3 de 12 (chaves pt e en).",
+  "answers": [
+    {
+      "id": 1,
+      "label": "parcial",
+      "answer": "Hm... acho que dá erro, né? Tipo, sem essa linha a função não funciona direito, aí o Python reclama.",
+      "why": "Diz que dá erro, mas não explica por quê (falta de caso base, recursão infinita) nem qual erro."
+    },
+    {
+      "id": 2,
+      "label": "certo",
+      "answer": "Então, essa linha é o caso base, né. Se ela sumir, a função vai chamando fatorial de n menos um, aí passa do zero, vai pra menos um, menos dois, e nunca para. Cada chamada fica empilhada na pilha de chamadas e uma hora estoura, aí o Python dá aquele recursion error, de maximum recursion depth exceeded.",
+      "why": "Explica a ausência do caso base, n negativo sem parar e o estouro da pilha com RecursionError."
+    },
+    {
+      "id": 3,
+      "label": "errado",
+      "answer": "Ah, aí ela retorna None, porque não tem mais o return 1, então a função não retorna nada.",
+      "why": "Ainda existe o return da linha recursiva; a função não retorna None, ela nunca termina."
+    },
+    {
+      "id": 4,
+      "label": "parcial",
+      "answer": "Sem a condição de parada a recursão fica infinita. O n decrementa indefinidamente, vai pra valores negativos, e a função continua se chamando eternamente, tipo um loop infinito. O programa simplesmente fica rodando pra sempre e trava.",
+      "why": "Acerta a recursão infinita com n negativo, mas erra a consequência: não roda para sempre, a pilha estoura com RecursionError."
+    },
+    {
+      "id": 5,
+      "label": "errado",
+      "answer": "Tipo, a recursão vai empilhando as chamadas na pilha, né, até o n chegar no zero. Aí quando chega no zero ele faz zero vezes o resto, então tudo vira zero. Acho que a função passa a retornar zero sempre.",
+      "why": "Usa o vocabulário certo (pilha, recursão), mas conclui errado: a recursão não para no zero e não retorna 0."
+    },
+    {
+      "id": 6,
+      "label": "certo",
+      "answer": "Cara, aí ela fica chamando ela mesma sem parar, porque não tem nada mandando ela parar quando chega no zero, entendeu? O n passa do zero e vai pro negativo e continua descendo. Aí chega uma hora que o Python cansa, tipo, ele tem um limite de quantas vezes uma função pode ficar chamando ela mesma uma dentro da outra, e aí dá erro dizendo que passou desse limite.",
+      "why": "Sem termos técnicos, explica a falta de parada, n negativo e o erro por limite de profundidade de recursão."
+    },
+    {
+      "id": 7,
+      "label": "parcial",
+      "answer": "Hm, ela vai se chamando várias vezes e aí estoura a memória, acho.",
+      "why": "Percebe as chamadas repetidas e um estouro, mas de forma vaga: não fala de caso base nem de pilha/RecursionError."
+    },
+    {
+      "id": 8,
+      "label": "parcial",
+      "answer": "Dá recursion error, porque o Python não deixa você fazer uma função que chama ela mesma se não tiver um if dentro dela. É uma regra da linguagem, tipo, ele verifica isso antes de rodar.",
+      "why": "Acerta o nome do erro, mas a justificativa é falsa (decisão do aluno: parcial, abaixo do #11)."
+    },
+    {
+      "id": 9,
+      "label": "certo",
+      "answer": "Sem o caso base, fatorial de n chama fatorial de n menos um infinitamente, o n fica negativo e nunca bate no zero. Aí dá stack overflow, no Python é o RecursionError.",
+      "why": "Curta e completa: sem caso base, n negativo, recursão infinita e estouro da pilha com RecursionError."
+    },
+    {
+      "id": 10,
+      "label": "errado",
+      "answer": "Professor, sinceramente, essa parte eu peguei do ChatGPT, não lembro o que ela faz não.",
+      "why": "Não responde à pergunta."
+    },
+    {
+      "id": 11,
+      "label": "parcial",
+      "answer": "Então, essa linha é o que faz a recursão parar, né. Sem ela, a função não para nunca, porque o n vai diminuindo e não tem nada que segura quando chega no zero. Aí vira infinito.",
+      "why": "Explica bem a falta de caso base e a recursão infinita, mas não diz a consequência (pilha estoura/RecursionError)."
+    },
+    {
+      "id": 12,
+      "label": "certo",
+      "answer": "Hm, deixa eu ver... a linha 12 é o if n igual a zero, né? Então, tipo, sem ela não tem mais onde a recursão parar. Quando chamar fatorial de três, vai três, dois, um, zero, menos um, menos dois, e vai embora. E cada chamada dessas fica esperando a próxima voltar pra fazer a multiplicação, então vai acumulando na call stack, e como o Python tem um limite, acho que é mil chamadas mais ou menos, ele estoura e lança RecursionError. Não trava pra sempre, ele quebra mesmo.",
+      "why": "Completa: sem parada, n negativo, chamadas acumulando na pilha até o limite e RecursionError."
+    }
+  ],
+  "real_voice": [
+    {
+      "file": "resposta certa.m4a",
+      "label": "certo",
+      "heard": "É, a função ela vai chamar ela mesma várias vezes infinitamente até dar um recursion erró, porque não tem acontecendo parada.",
+      "laya": "errado (49%), confiança 24%, foi ao professor"
+    },
+    {
+      "file": "parcial (falta falar sobre recursion error).m4a",
+      "label": "parcial",
+      "heard": "A função vai chamar várias vezes infinitamente, porque não tem condição de parada, né?",
+      "laya": "errado (90%), não foi ao professor"
+    },
+    {
+      "file": "parcial (justificativa nada a ver).m4a",
+      "label": "parcial",
+      "heard": "Vai dar um recursion error porque ela é uma nova função que a gente criou no projeto.",
+      "laya": "errado (98%), não foi ao professor"
+    },
+    {
+      "file": "errado.m4a",
+      "label": "errado",
+      "heard": "a função vai chamar uma vez e vai retornar um número certo",
+      "laya": "errado (73%), confiança 35%, foi ao professor"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "note": "18/11, rodado à mão (python -c), prompt v2 do followup.py, temperature 0.3; o script compare_4b_8b.py foi interrompido no Gemma",
+  "thinking_on": {"seconds": 179.7, "tokens": 300, "follow_up": "", "result": "gastou os 300 tokens pensando e não gerou pergunta"},
+  "thinking_off": [
+    {"case": "parcial", "seconds": 6.8, "follow_up": "O que acontece com o programa quando ele tenta fazer muitas chamadas de função seguidas?"},
+    {"case": "errada", "seconds": 6.2, "follow_up": "O que acontece com o espaço de memória quando a função se chama repetidamente sem parar?"}
+  ],
+  "memory_gb_thinking_on": 7.1
+}

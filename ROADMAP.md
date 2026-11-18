@@ -46,3 +46,14 @@
 - conserto previsto: o veredito da Laya escolhe o caminho (certo → pergunta que
   vai além; parcial/errado → o que faltou), depois do fine-tuning; ou um modelo
   maior.
+
+## LLM como juiz, enquanto a Laya não tem fine-tuning (ideia de 18/11)
+
+- testar depois do sem2: um LLM menor (só classifica, não gera pergunta) julgando
+  certo, parcial ou errado nas 16 respostas já rotuladas (4 com voz real, 12
+  sintéticas), contra a Laya (4 de 16).
+- cuidados: tempo (segundos, contra 0,2 s da Laya); a confiança não vem pronta
+  (extrair das probabilidades dos tokens e calibrar); o mesmo modelo julgar e
+  fazer o seguimento pode enviesar.
+- as 16 respostas rotuladas estão em experiments/labeled_answers.json (as 12
+  sintéticas foram recriadas da conversa de 17/11, depois que o /tmp foi apagado).

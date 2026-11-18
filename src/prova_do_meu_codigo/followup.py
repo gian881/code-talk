@@ -7,7 +7,9 @@ import ollama
 
 from .question import Question
 
-DEFAULT_MODEL = "qwen3:4b-instruct"
+# qwen3:8b fez perguntas melhores que o 4B instruct e o Gemma 4 E4B, com tempo
+# parecido, mas usa ~5,9 GB (experiments/compare_4b_8b.json, 18/11)
+DEFAULT_MODEL = "qwen3:8b"
 
 # prompt v2, o do tec § 3. limite conhecido: quem acerta tudo recebe uma pergunta
 # repetida; v3 e v4 (18/11) tentaram tratar isso e pioraram (ver ROADMAP.md)
@@ -49,8 +51,13 @@ class FollowUpGenerator:
         # temperature 0,3: com 5 rodadas, só 0 e 0,1 repetem sempre a mesma frase; 0,3
         # varia a frase, mas mirou o alvo em 5/5 (experiments/compare_temperatures_5runs.json)
         options = {"temperature": 0.3}
+        # o 8B é híbrido: think=False desliga o "pensar em voz alta" (minutos na CPU)
         response = ollama.chat(
-            model=self._model, messages=messages, options=options, keep_alive="30m"
+            model=self._model,
+            messages=messages,
+            options=options,
+            think=False,
+            keep_alive="30m",
         )
         content = response.message.content or ""
         return content.strip()

@@ -1,0 +1,128 @@
+[
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "completa",
+    "run": 0,
+    "seconds": 11.8,
+    "follow_up": "E quando a função chama a si mesma sem parar, o que acontece com o espaço ocupado nas chamadas na pilha?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "completa",
+    "run": 1,
+    "seconds": 2.7,
+    "follow_up": "E quando a função chama a si mesma sem ter um caso base, o que acontece com o espaço ocupado pelas chamadas na pilha de execução?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "completa",
+    "run": 2,
+    "seconds": 1.9,
+    "follow_up": "E quanto ao que acontece com o espaço ocupado pelas chamadas da função quando elas não terminam?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "parcial",
+    "run": 0,
+    "seconds": 6.5,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "parcial",
+    "run": 1,
+    "seconds": 2.2,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "parcial",
+    "run": 2,
+    "seconds": 2.3,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "errada",
+    "run": 0,
+    "seconds": 4.4,
+    "follow_up": "E o que acontece com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "errada",
+    "run": 1,
+    "seconds": 1.8,
+    "follow_up": "E o que acontece com o espaço ocupado pelas chamadas da função quando ela não tem um caso base?"
+  },
+  {
+    "model": "qwen3:4b-instruct",
+    "case": "errada",
+    "run": 2,
+    "seconds": 1.9,
+    "follow_up": "E o que acontece com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "completa",
+    "run": 0,
+    "seconds": 13.9,
+    "follow_up": "Por que a função não para de se chamar quando o caso base é removido?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "completa",
+    "run": 1,
+    "seconds": 2.7,
+    "follow_up": "Por que a função não para de se chamar quando o caso base é removido?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "completa",
+    "run": 2,
+    "seconds": 2.2,
+    "follow_up": "Por que a função não tem um caso base quando essa linha sumir?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "parcial",
+    "run": 0,
+    "seconds": 7.0,
+    "follow_up": "Por que a função não entra em loop infinito, mas sim causa um erro de recursão?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "parcial",
+    "run": 1,
+    "seconds": 2.8,
+    "follow_up": "Por que a função não entra em loop infinito, mas sim causa um erro de recursão?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "parcial",
+    "run": 2,
+    "seconds": 2.9,
+    "follow_up": "Por que a função não entra em loop infinito, mas sim causa um erro de recursão?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "errada",
+    "run": 0,
+    "seconds": 6.7,
+    "follow_up": "Por que a função não para de se chamar quando o caso base é removido?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "errada",
+    "run": 1,
+    "seconds": 2.7,
+    "follow_up": "Por que a função não para de se chamar quando o caso base é removido?"
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "errada",
+    "run": 2,
+    "seconds": 2.7,
+    "follow_up": "Por que a função não para de se chamar quando o caso base é removido?"
+  }
+]

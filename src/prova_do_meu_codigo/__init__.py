@@ -1,5 +1,6 @@
 # Protótipo do sem2: voz → Whisper → juiz Laya → seguimento do LLM, tudo local.
 """Uso:
+uv run prova-do-meu-codigo --demo [NN]      # espera NN_resposta_1/2.m4a no Drive
 uv run prova-do-meu-codigo resposta.m4a [--seguimento] [--whisper base]
 
 Com --seguimento, depois do seguimento o programa espera o caminho do segundo
@@ -12,6 +13,7 @@ import time
 from pathlib import Path
 
 from .audio import load_audio
+from .demo import DEMO_DIR, answer_path, next_demo_number, wait_for_file
 from .followup import FollowUpGenerator
 from .judge import Judge, Verdict
 from .question import FACTORIAL, Question
@@ -47,7 +49,10 @@ def _peak_memory_mb() -> int:
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="voz → Whisper → Laya → seguimento")
-    parser.add_argument("audio", type=Path, help="resposta gravada")
+    parser.add_argument("audio", type=Path, nargs="?", help="resposta gravada")
+    parser.add_argument(
+        "--demo", type=int, nargs="?", const=0, help="modo demo; NN opcional"
+    )
     parser.add_argument("--seguimento", action="store_true", help="espera o 2º áudio")
     parser.add_argument("--whisper", default="small", help="tiny, base ou small")
     return parser.parse_args()
@@ -91,24 +96,47 @@ def _ask_second_audio() -> Path | None:
     return Path(cleaned) if cleaned else None
 
 
-def main() -> None:
-    options = _parse_args()
-    question = FACTORIAL
-    print(f"\nconceito: {question.concept}\n\n{question.snippet}\n")
-    print(f"pergunta: {question.text}")
-
-    start = time.perf_counter()
-    pipeline = Pipeline(options.whisper)
-    print(f"\n[modelos carregados em {time.perf_counter() - start:.1f} s]")
-
-    verdict, text = pipeline.answer(question, options.audio)
-    verdicts = [verdict]
+def _follow_up(pipeline: Pipeline, question: Question, text: str) -> None:
     t0 = time.perf_counter()
     follow_up = pipeline.follow_up.generate(question, text)
     print(f"\n💬 seguimento: {follow_up}")
     print(f"   tempo:    LLM {time.perf_counter() - t0:.1f} s")
 
-    second = _ask_second_audio() if options.seguimento else None
+
+def _second_path(options: argparse.Namespace, demo: int | None) -> Path | None:
+    """O 2º áudio: no modo demo, espera o arquivo; senão, pergunta o caminho."""
+    if demo is not None:
+        path = answer_path(DEMO_DIR, demo, 2)
+        wait_for_file(path)
+        return path
+    return _ask_second_audio() if options.seguimento else None
+
+
+def main() -> None:
+    options = _parse_args()
+    if options.audio is None and options.demo is None:
+        raise SystemExit("passe um áudio ou --demo (veja --help)")
+    demo = None
+    if options.demo is not None:
+        demo = options.demo or next_demo_number(DEMO_DIR)
+    question = FACTORIAL
+    title = f"demo {demo:02d} · " if demo is not None else ""
+    print(f"\n{title}conceito: {question.concept}\n\n{question.snippet}\n")
+
+    start = time.perf_counter()
+    pipeline = Pipeline(options.whisper)
+    print(f"[modelos carregados em {time.perf_counter() - start:.1f} s]")
+    print(f"\npergunta: {question.text}")
+
+    first = options.audio
+    if demo is not None:
+        first = answer_path(DEMO_DIR, demo, 1)
+        wait_for_file(first)
+    verdict, text = pipeline.answer(question, first)
+    verdicts = [verdict]
+    _follow_up(pipeline, question, text)
+
+    second = _second_path(options, demo)
     if second is not None:
         # o seguimento é julgado contra a mesma resposta esperada da pergunta
         second_verdict, _ = pipeline.answer(question, second)
