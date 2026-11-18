@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from prova_do_meu_codigo import web
+from prova_do_meu_codigo.highlight import inline_code_html
 from prova_do_meu_codigo.judge import Verdict
 from prova_do_meu_codigo.question import Question
 from prova_do_meu_codigo.transcription import NoSpeechError, Transcript
@@ -80,7 +81,26 @@ def test_no_speech_returns_422(client: TestClient) -> None:
 
 
 def test_inline_code_is_highlighted_and_text_is_escaped() -> None:
-    out = web.inline_code_html("Se `n == 0` <b>sumir</b>?")
+    out = inline_code_html("Se `n == 0` <b>sumir</b>?")
     assert '<code class="code inline">' in out
     assert "&lt;b&gt;" in out
     assert out.count("<code") == 1
+
+
+def test_answer_returns_signals_and_writes_the_log(
+    client: TestClient, tmp_path: Path
+) -> None:
+    files = {"audio": ("resposta.webm", b"fake audio", "audio/webm")}
+    data = {
+        "step": "1",
+        "session": "s1",
+        "rerecords": "2",
+        "left_page": "1",
+        "reaction_ms": "14000",
+    }
+    signals = client.post("/api/answer", files=files, data=data).json()["signals"]
+    assert signals["rerecords"] == 2
+    assert signals["reaction_seconds"] == 14.0
+    assert any("saiu da página" in alert for alert in signals["alerts"])
+    log = (tmp_path / "registro.jsonl").read_text()
+    assert '"session": "s1"' in log

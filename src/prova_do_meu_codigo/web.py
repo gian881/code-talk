@@ -3,27 +3,25 @@
 aparelhos do aluno (`tailscale serve`). O terminal mostra tudo, como no --demo.
 """
 
-import html
-import re
 import threading
 import time
+from dataclasses import asdict
 from pathlib import Path
 from typing import Protocol
 from uuid import uuid4
 
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
-from pygments import highlight
-from pygments.formatters.html import HtmlFormatter
-from pygments.lexers.python import PythonLexer
 
+from .highlight import highlighted_block, inline_code_html
 from .judge import Verdict
 from .question import FACTORIAL, Question
+from .signals import append_record, build_signals, print_signals, signals_dict
 from .transcription import NoSpeechError, Transcript
+from .web_models import AnswerOut, FollowUpOut, QuestionOut
 
 PAGE = Path(__file__).parent / "static" / "index.html"
-# áudios ficam guardados para o professor revisar (fora do git: .gitignore)
+# áudios e registro ficam para o professor revisar (fora do git: .gitignore)
 RECORDINGS = Path("recordings")
 POINTS = {"certo": 1.0, "parcial": 0.5, "errado": 0.0}
 
@@ -42,57 +40,6 @@ class Engine(Protocol):
     def answer(self, question: Question, path: Path) -> tuple[Verdict, Transcript]: ...
 
 
-class QuestionOut(BaseModel):
-    concept: str
-    snippet: str
-    snippet_html: str
-    snippet_css: str
-    text: str
-    text_html: str
-
-
-INLINE_CODE = re.compile(r"`([^`]+)`")
-
-
-def inline_code_html(text: str) -> str:
-    """Texto com `código` entre crases: o resto é escapado, o código é colorido."""
-    formatter = HtmlFormatter(nowrap=True)
-    pieces = INLINE_CODE.split(text)
-    out = []
-    # split com um grupo alterna: texto, código, texto, código...
-    for index, piece in enumerate(pieces):
-        if index % 2 == 0:
-            out.append(html.escape(piece))
-            continue
-        colored = highlight(piece, PythonLexer(), formatter).rstrip("\n")
-        out.append(f'<code class="code inline">{colored}</code>')
-    return "".join(out)
-
-
-def _highlighted(code: str) -> tuple[str, str]:
-    """O código colorido em HTML (Pygments) e o CSS das cores, tema escuro."""
-    formatter = HtmlFormatter(style="monokai", cssclass="code")
-    html = highlight(code, PythonLexer(), formatter)
-    css = formatter.get_style_defs(".code")
-    return html, css
-
-
-class FollowUpOut(BaseModel):
-    follow_up: str
-    follow_up_html: str
-    seconds: float
-
-
-class AnswerOut(BaseModel):
-    heard: str
-    label: str
-    probabilities: dict[str, float]
-    confidence: float
-    needs_teacher_review: bool
-    points: float | None
-    seconds: float
-
-
 def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
     app = FastAPI(title="Prova do meu código")
     sessions: dict[str, list[Verdict]] = {}
@@ -100,51 +47,62 @@ def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
     # um modelo por vez: a CPU não dá conta de duas respostas juntas
     lock = threading.Lock()
 
+    def judge(path: Path) -> tuple[Verdict, Transcript]:
+        with lock:
+            try:
+                return engine.answer(question, path)
+            except NoSpeechError:
+                # 422: o celular mostra "não consegui entender seu áudio"
+                raise HTTPException(status_code=422, detail="sem fala") from None
+
     @app.get("/")
     def page() -> FileResponse:
         return FileResponse(PAGE)
 
     @app.get("/api/question")
     def get_question() -> QuestionOut:
-        html, css = _highlighted(question.snippet)
+        block, css = highlighted_block(question.snippet)
+        text_html = inline_code_html(question.text)
         return QuestionOut(
             concept=question.concept,
             snippet=question.snippet,
-            snippet_html=html,
+            snippet_html=block,
             snippet_css=css,
             text=question.text,
-            text_html=inline_code_html(question.text),
+            text_html=text_html,
         )
 
     @app.post("/api/answer")
     def post_answer(
-        audio: UploadFile, step: int = Form(), session: str = Form()
+        audio: UploadFile,
+        step: int = Form(),
+        session: str = Form(),
+        rerecords: int = Form(0),
+        no_speech: int = Form(0),
+        reaction_ms: int = Form(0),
+        left_page: int = Form(0),
+        source: str = Form("gravado"),
     ) -> AnswerOut:
         """Transcreve e julga; devolve o veredito na hora (o seguimento vem depois)."""
         start = time.perf_counter()
         path = _save(audio, session, step)
-        with lock:
-            try:
-                verdict, transcript = engine.answer(question, path)
-            except NoSpeechError:
-                # 422: o celular mostra "não consegui entender seu áudio"
-                raise HTTPException(
-                    status_code=422, detail="sem fala no áudio"
-                ) from None
+        verdict, transcript = judge(path)
+        pause = transcript.longest_pause
+        signals = build_signals(
+            rerecords, no_speech, reaction_ms, left_page, source, pause
+        )
+        print_signals(signals)
         heard[session] = transcript.text
         verdicts = sessions.setdefault(session, [])
         verdicts.append(verdict)
         values = [POINTS[v.label] for v in verdicts]
         points = sum(values) / len(values) if step == 2 else None
-        return AnswerOut(
-            heard=transcript.text,
-            label=verdict.label,
-            probabilities=verdict.probabilities,
-            confidence=verdict.confidence,
-            needs_teacher_review=verdict.needs_teacher_review,
-            points=points,
-            seconds=round(time.perf_counter() - start, 1),
-        )
+        record: dict[str, object] = {"session": session, "step": step}
+        record |= {"audio": path.name, "heard": transcript.text}
+        record |= {"verdict": asdict(verdict), "signals": signals_dict(signals)}
+        append_record(RECORDINGS / "registro.jsonl", record)
+        seconds = round(time.perf_counter() - start, 1)
+        return AnswerOut.of(transcript.text, verdict, signals, points, seconds)
 
     @app.post("/api/follow-up")
     def post_follow_up(session: str = Form()) -> FollowUpOut:
@@ -155,11 +113,9 @@ def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
         with lock:
             text = engine.follow_up.generate(question, heard[session])
         print(f"\n💬 seguimento: {text}", flush=True)
-        return FollowUpOut(
-            follow_up=text,
-            follow_up_html=inline_code_html(text),
-            seconds=round(time.perf_counter() - start, 1),
-        )
+        seconds = round(time.perf_counter() - start, 1)
+        text_html = inline_code_html(text)
+        return FollowUpOut(follow_up=text, follow_up_html=text_html, seconds=seconds)
 
     return app
 

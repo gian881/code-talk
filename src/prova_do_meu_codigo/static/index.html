@@ -30,6 +30,7 @@ header small { display:block; font-weight:400; color:var(--muted); font-size:13p
 .tag.errado { background:var(--bad); color:#fff; }
 .meta { font-size:12px; color:var(--muted); margin-top:4px; }
 .points { font-size:24px; font-weight:700; }
+.alert { font-size:12px; font-weight:600; color:#ffb199; margin-top:4px; }
 #bar { position:fixed; left:0; right:0; bottom:0; background:var(--surface); border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); }
 #bar .inner { max-width:600px; margin:0 auto; display:flex; gap:8px; align-items:center; }
 button { border:0; border-radius:999px; padding:14px 18px; font-size:16px; font-weight:600; background:var(--warm); color:#1a1206; }
@@ -55,7 +56,7 @@ button:disabled { opacity:.5; }
 const $ = (id) => document.getElementById(id);
 const session = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
 let step = 1, recorder = null, chunks = [], take = null, timer = null;
-let rerecords = 0, leftPage = 0, shownAt = 0, source = "gravado";
+let rerecords = 0, noSpeech = 0, leftPage = 0, shownAt = 0, source = "gravado";
 
 function bar(state) {  // idle | recording | review | busy
   for (const id of ["idle", "recording", "review"]) $(id).classList.toggle("hidden", id !== (state === "busy" ? "idle" : state));
@@ -71,7 +72,7 @@ function say(html, cls = "bot") {
   return div;
 }
 function esc(text) { const d = document.createElement("div"); d.textContent = text; return d.innerHTML; }
-function asked() { shownAt = Date.now(); rerecords = 0; leftPage = 0; }
+function asked() { shownAt = Date.now(); rerecords = 0; noSpeech = 0; leftPage = 0; }
 
 document.addEventListener("visibilitychange", () => { if (document.hidden && shownAt) leftPage++; });
 
@@ -129,7 +130,7 @@ async function send() {
   const mine = say(`<audio controls src="${URL.createObjectURL(take)}"></audio><div class="meta">enviando…</div>`, "me");
   const form = new FormData();
   form.append("audio", take, take.name || "resposta" + ext);
-  for (const [k, v] of Object.entries({ step, session, rerecords, left_page: leftPage, source, reaction_ms: Date.now() - shownAt })) form.append(k, v);
+  for (const [k, v] of Object.entries({ step, session, rerecords, no_speech: noSpeech, left_page: leftPage, source, reaction_ms: Date.now() - shownAt })) form.append(k, v);
   bar("busy");
   $("status").textContent = "processando: voz → texto → juiz…";
   try {
@@ -137,8 +138,8 @@ async function send() {
     if (res.status === 422) {
       mine.querySelector(".meta").textContent = "não deu para entender";
       say("Não consegui entender seu áudio, tente gravar novamente.", "bot warn");
-      rerecords++;
-      $("status").textContent = `regravações: ${rerecords}`;
+      noSpeech++;  // conta à parte: ruído não é culpa do aluno
+      $("status").textContent = "";
       return bar("idle");
     }
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -172,8 +173,10 @@ async function followUp() {
 function show(r, mine) {
   const pct = Math.round(r.confidence * 100);
   const review = r.needs_teacher_review ? ` · vai para o professor (confiança ${pct}%)` : "";
-  const redo = rerecords ? ` · regravou ${rerecords}×` : "";
-  mine.querySelector(".meta").outerHTML = `“${esc(r.heard)}”<br><span class="tag ${r.label}">${r.label}</span><div class="meta">${r.seconds} s${review}${redo}</div>`;
+  const sg = r.signals;
+  const facts = [`${sg.reaction_seconds} s até enviar`, `regravou ${sg.rerecords}×`, `não entendido ${sg.no_speech}×`, `saiu da página ${sg.left_page}×`, sg.source];
+  const alerts = sg.alerts.map((a) => `<div class="alert">⚠ ${esc(a)}</div>`).join("");
+  mine.querySelector(".meta").outerHTML = `“${esc(r.heard)}”<br><span class="tag ${r.label}">${r.label}</span><div class="meta">${r.seconds} s${review}</div><div class="meta">o professor vê: ${facts.join(" · ")}</div>${alerts}`;
   $("status").textContent = "";
   if (step === 1) return followUp();
   say(`Pontos da pergunta (provisórios)<div class="points">${r.points.toFixed(2).replace(".", ",")} de 1</div>`);

@@ -57,3 +57,23 @@
   fazer o seguimento pode enviesar.
 - as 16 respostas rotuladas estão em experiments/labeled_answers.json (as 12
   sintéticas foram recriadas da conversa de 17/11, depois que o /tmp foi apagado).
+
+## app web: feedback de UI/UX e sinais para o professor (18/11)
+
+- [ ] syntax highlight no código (Pygments no servidor ou Prism.js local; a decidir)
+- [ ] botão de gravar fixo embaixo da tela, como a caixa de mensagem do WhatsApp
+- [ ] gravar → ouvir → descartar ou enviar, como no WhatsApp
+- [ ] sinais para o professor, mostrados também ao aluno (transparência):
+      regravações, tempo até começar a gravar, saiu da página durante a
+      resposta, arquivo enviado em vez de gravado ao vivo, pausa longa na fala
+      (alerta acima de um limite configurável, a calibrar no piloto)
+- decisão: áudios descartados não são guardados; vão só o número de
+  regravações e o áudio enviado no final (LGPD: o mínimo necessário).
+- nenhum sinal prova cola: servem para o professor olhar com atenção, não para
+  dar nota.
+
+## página do professor (ideia de 18/11)
+
+- uma página só para o professor, com todas as runs, lida de
+  recordings/registro.jsonl: texto ouvido, áudio, veredito, confiança, sinais e
+  alertas; ele confirma ou corrige o veredito (vira dado para o fine-tuning).
