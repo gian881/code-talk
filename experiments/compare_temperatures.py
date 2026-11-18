@@ -1,6 +1,7 @@
-# Mede como a temperatura muda o seguimento do Qwen3-4B instruct (3 rodadas por valor).
+# Mede como a temperatura muda o seguimento do Qwen3-4B instruct (N rodadas por valor).
 
 import json
+import sys
 import time
 
 import ollama
@@ -11,7 +12,9 @@ from prova_do_meu_codigo.question import FACTORIAL
 ANSWER = "A função vai chamar várias vezes infinitamente, porque não tem condição de parada, né?"
 # o que faltou na resposta parcial: a pilha de chamadas e o RecursionError
 TARGET_WORDS = ("pilha", "recursion", "limite", "estour", "memória")
-RUNS = 3
+# uso: python compare_temperatures.py [rodadas] [arquivo de saída]
+RUNS = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+OUTPUT = sys.argv[2] if len(sys.argv) > 2 else "compare_temperatures.json"
 
 
 def on_target(question: str) -> bool:
@@ -47,7 +50,7 @@ def main() -> None:
                 f"{temperature:.1f} #{run}  {'✔' if on_target(text) else '✘'}  {text}",
                 flush=True,
             )
-    with open("compare_temperatures.json", "w") as file:
+    with open(OUTPUT, "w") as file:
         json.dump(results, file, ensure_ascii=False, indent=2)
 
 

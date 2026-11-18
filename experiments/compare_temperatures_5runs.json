@@ -1,0 +1,387 @@
+[
+  {
+    "temperature": 0.0,
+    "run": 0,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.0,
+    "run": 1,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.0,
+    "run": 2,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.0,
+    "run": 3,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.0,
+    "run": 4,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.1,
+    "run": 0,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.1,
+    "run": 1,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.1,
+    "run": 2,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.1,
+    "run": 3,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.1,
+    "run": 4,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.2,
+    "run": 0,
+    "seconds": 2.0,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.2,
+    "run": 1,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.2,
+    "run": 2,
+    "seconds": 1.5,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas chega ao limite?"
+  },
+  {
+    "temperature": 0.2,
+    "run": 3,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.2,
+    "run": 4,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.3,
+    "run": 0,
+    "seconds": 1.5,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas chega ao limite?"
+  },
+  {
+    "temperature": 0.3,
+    "run": 1,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.3,
+    "run": 2,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.3,
+    "run": 3,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.3,
+    "run": 4,
+    "seconds": 3.4,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.4,
+    "run": 0,
+    "seconds": 5.7,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.4,
+    "run": 1,
+    "seconds": 6.4,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.4,
+    "run": 2,
+    "seconds": 2.6,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas fica muito grande e o Python tenta processar mais chamadas do que pode?"
+  },
+  {
+    "temperature": 0.4,
+    "run": 3,
+    "seconds": 2.3,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.4,
+    "run": 4,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.5,
+    "run": 0,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.5,
+    "run": 1,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.5,
+    "run": 2,
+    "seconds": 1.5,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas chega ao limite?"
+  },
+  {
+    "temperature": 0.5,
+    "run": 3,
+    "seconds": 2.0,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.5,
+    "run": 4,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.6,
+    "run": 0,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.6,
+    "run": 1,
+    "seconds": 1.9,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.6,
+    "run": 2,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.6,
+    "run": 3,
+    "seconds": 2.0,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.6,
+    "run": 4,
+    "seconds": 1.5,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas chega ao limite?"
+  },
+  {
+    "temperature": 0.7,
+    "run": 0,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.7,
+    "run": 1,
+    "seconds": 1.5,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas chega ao limite?"
+  },
+  {
+    "temperature": 0.7,
+    "run": 2,
+    "seconds": 2.3,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas fica muito grande e o Python tenta processar mais chamadas do que pode?"
+  },
+  {
+    "temperature": 0.7,
+    "run": 3,
+    "seconds": 2.0,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.7,
+    "run": 4,
+    "seconds": 1.7,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas do programa chega ao limite?"
+  },
+  {
+    "temperature": 0.8,
+    "run": 0,
+    "seconds": 1.8,
+    "on_target": false,
+    "follow_up": "E quando a função continua chamando a si mesma sem parar, o que acontece realmente no ambiente do Python?"
+  },
+  {
+    "temperature": 0.8,
+    "run": 1,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.8,
+    "run": 2,
+    "seconds": 1.6,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas chega ao limite?"
+  },
+  {
+    "temperature": 0.8,
+    "run": 3,
+    "seconds": 1.9,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.8,
+    "run": 4,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.9,
+    "run": 0,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.9,
+    "run": 1,
+    "seconds": 2.0,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua se chamando sem parar?"
+  },
+  {
+    "temperature": 0.9,
+    "run": 2,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 0.9,
+    "run": 3,
+    "seconds": 2.4,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas fica muito grande e o Python tenta processar mais chamadas do que pode?"
+  },
+  {
+    "temperature": 0.9,
+    "run": 4,
+    "seconds": 2.2,
+    "on_target": true,
+    "follow_up": "E quando a função chama a si mesma sem parar, o que acontece com o espaço na pilha de chamadas do programa?"
+  },
+  {
+    "temperature": 1.0,
+    "run": 0,
+    "seconds": 2.4,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas fica muito grande e o Python tenta processar mais chamadas do que pode?"
+  },
+  {
+    "temperature": 1.0,
+    "run": 1,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 1.0,
+    "run": 2,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 1.0,
+    "run": 3,
+    "seconds": 2.1,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente com a pilha de chamadas quando a função continua chamando a si mesma sem parar?"
+  },
+  {
+    "temperature": 1.0,
+    "run": 4,
+    "seconds": 2.4,
+    "on_target": true,
+    "follow_up": "E o que acontece concretamente quando a pilha de chamadas fica muito grande e o Python tenta processar mais chamadas do que pode?"
+  }
+]

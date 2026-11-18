@@ -46,8 +46,8 @@ class FollowUpGenerator:
     def generate(self, question: Question, student_answer: str) -> str:
         prompt = build_prompt(question, student_answer)
         messages = [{"role": "user", "content": prompt}]
-        # temperature 0,3: de 0 a 0,3 o seguimento saiu idêntico em 3 rodadas, e até 0,8
-        # sempre mirou o alvo (experiments/compare_temperatures.json, 18/11)
+        # temperature 0,3: com 5 rodadas, só 0 e 0,1 repetem sempre a mesma frase; 0,3
+        # varia a frase, mas mirou o alvo em 5/5 (experiments/compare_temperatures_5runs.json)
         options = {"temperature": 0.3}
         response = ollama.chat(
             model=self._model, messages=messages, options=options, keep_alive="30m"

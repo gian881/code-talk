@@ -35,3 +35,6 @@ dev = [
     "ruff>=0.17.5",
     "ty>=0.0.105",
 ]
+
+[tool.ruff.lint.isort]
+known-first-party = ["prova_do_meu_codigo"]
