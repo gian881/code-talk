@@ -71,7 +71,7 @@ class Pipeline:
         """Transcreve e julga uma resposta; devolve o veredito e o texto ouvido."""
         t0 = time.perf_counter()
         audio = load_audio(path)
-        text = self.transcriber.transcribe(audio)
+        text = self.transcriber.transcribe(audio, question.hotwords or None)
         t1 = time.perf_counter()
         verdict = self.judge.judge(question, text)
         t2 = time.perf_counter()

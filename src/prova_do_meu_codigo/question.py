@@ -15,6 +15,8 @@ class Question:
     snippet: str
     text: str
     expected_answer: str
+    # termos do conceito que o Whisper deve reconhecer (vazio: sem dica)
+    hotwords: str = ""
 
 
 FACTORIAL = Question(
@@ -33,5 +35,11 @@ FACTORIAL = Question(
         "A função se chama para sempre, porque não tem caso base: n fica negativo "
         "e nunca chega a zero. Cada chamada ocupa espaço na pilha de chamadas até "
         "estourar, e o Python lança RecursionError."
+    ),
+    # "condição de parada" repetida pesa mais (sem isso: "acontecendo parada");
+    # sem "não tem" na dica, para não puxar uma negação que o aluno não disse
+    hotwords=(
+        "condição de parada, condição de parada, chama ela mesma, "
+        "RecursionError, caso base, pilha de chamadas, stack overflow"
     ),
 )
