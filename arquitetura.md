@@ -1,4 +1,4 @@
-# arquitetura · prova do meu código
+# arquitetura · Code Talk
 
 > fluxograma do gesto do aluno até o retorno. a tabela com o porquê de cada
 > passo está em `papers/ai4good/va2/flx.md` § 1.

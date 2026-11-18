@@ -1,4 +1,4 @@
-# prova do meu código · protótipo
+# Code Talk · protótipo
 
 Protótipo do sem2 (AI4Good, UFRPE). O aluno responde **falando** a uma pergunta
 sobre o próprio código; tudo roda **local**, na CPU:
