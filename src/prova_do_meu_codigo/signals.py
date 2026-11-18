@@ -10,7 +10,6 @@ from datetime import datetime
 from pathlib import Path
 
 PAUSE_ALERT_SECONDS = 8.0  # decisão de 18/11: pausa acima disso vira alerta
-LEFT_PAGE_ALERT = 1  # sair da página esta quantidade de vezes ou mais vira alerta
 
 
 @dataclass(frozen=True)
@@ -36,8 +35,7 @@ def build_signals(
     alerts = []
     if longest_pause > PAUSE_ALERT_SECONDS:
         alerts.append(f"pausa de {longest_pause:.0f} s no meio da fala")
-    if left_page >= LEFT_PAGE_ALERT:
-        alerts.append(f"saiu da página {left_page}× durante a resposta")
+    # sair da página não vira alerta (decisão de 18/11): só aparece nos sinais
     return Signals(
         rerecords=max(rerecords, 0),
         no_speech=max(no_speech, 0),

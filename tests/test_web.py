@@ -1,5 +1,6 @@
 # Testa o servidor web com um motor falso: sem modelos, sem microfone.
 
+import json
 from pathlib import Path
 
 import pytest
@@ -30,7 +31,9 @@ class FakeEngine:
         self.calls += 1
         label = "parcial" if self.calls == 1 else "certo"
         verdict = Verdict(label=label, probabilities={label: 0.9}, confidence=0.8)
-        return verdict, Transcript(text=f"ouvi {path.name}", segments=[(0.0, 1.0)])
+        return verdict, Transcript(
+            text=f"ouvi {path.name}", segments=[(0.0, 1.0)], duration=12.5
+        )
 
 
 @pytest.fixture
@@ -58,6 +61,20 @@ def test_verdict_first_then_follow_up_then_average(client: TestClient) -> None:
         "/api/answer", files=files, data={"step": "2", "session": "abc"}
     )
     assert second.json()["points"] == 0.75
+
+
+def test_log_keeps_the_question_asked_in_each_step(
+    client: TestClient, tmp_path: Path
+) -> None:
+    files = {"audio": ("resposta.webm", b"fake audio", "audio/webm")}
+    client.post("/api/answer", files=files, data={"step": "1", "session": "q1"})
+    client.post("/api/follow-up", data={"session": "q1"})
+    client.post("/api/answer", files=files, data={"step": "2", "session": "q1"})
+    log = (tmp_path / "registro.jsonl").read_text().splitlines()
+    first, second = (json.loads(line) for line in log)
+    assert "O que acontece se essa linha sumir?" in first["question"]
+    assert second["question"] == "E a pilha de chamadas?"
+    assert first["audio_seconds"] == 12.5
 
 
 def test_follow_up_without_answer_is_404(client: TestClient) -> None:
@@ -101,6 +118,7 @@ def test_answer_returns_signals_and_writes_the_log(
     signals = client.post("/api/answer", files=files, data=data).json()["signals"]
     assert signals["rerecords"] == 2
     assert signals["reaction_seconds"] == 14.0
-    assert any("saiu da página" in alert for alert in signals["alerts"])
+    assert signals["left_page"] == 1
+    assert signals["alerts"] == []
     log = (tmp_path / "registro.jsonl").read_text()
     assert '"session": "s1"' in log

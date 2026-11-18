@@ -17,6 +17,7 @@ from .highlight import highlighted_block, inline_code_html
 from .judge import Verdict
 from .question import FACTORIAL, Question
 from .signals import append_record, build_signals, print_signals, signals_dict
+from .teacher import make_router
 from .transcription import NoSpeechError, Transcript
 from .web_models import AnswerOut, FollowUpOut, QuestionOut
 
@@ -44,6 +45,7 @@ def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
     app = FastAPI(title="Prova do meu código")
     sessions: dict[str, list[Verdict]] = {}
     heard: dict[str, str] = {}  # o último texto ouvido em cada sessão
+    asked: dict[str, str] = {}  # o seguimento feito em cada sessão (pergunta 2)
     # um modelo por vez: a CPU não dá conta de duas respostas juntas
     lock = threading.Lock()
 
@@ -54,6 +56,9 @@ def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
             except NoSpeechError:
                 # 422: o celular mostra "não consegui entender seu áudio"
                 raise HTTPException(status_code=422, detail="sem fala") from None
+
+    # a pasta é lida na hora de cada pedido (os testes trocam RECORDINGS)
+    app.include_router(make_router(lambda: RECORDINGS))
 
     @app.get("/")
     def page() -> FileResponse:
@@ -97,8 +102,12 @@ def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
         verdicts.append(verdict)
         values = [POINTS[v.label] for v in verdicts]
         points = sum(values) / len(values) if step == 2 else None
+        # o professor precisa ver o que foi perguntado, não só o que foi ouvido
+        text = question.text if step == 1 else asked.get(session, "")
         record: dict[str, object] = {"session": session, "step": step}
-        record |= {"audio": path.name, "heard": transcript.text}
+        record |= {"question": text, "audio": path.name, "heard": transcript.text}
+        # quanto do "tempo até enviar" foi o próprio áudio (o resto: pensar, regravar)
+        record |= {"audio_seconds": round(transcript.duration, 1)}
         record |= {"verdict": asdict(verdict), "signals": signals_dict(signals)}
         append_record(RECORDINGS / "registro.jsonl", record)
         seconds = round(time.perf_counter() - start, 1)
@@ -112,6 +121,7 @@ def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
         start = time.perf_counter()
         with lock:
             text = engine.follow_up.generate(question, heard[session])
+        asked[session] = text
         print(f"\n💬 seguimento: {text}", flush=True)
         seconds = round(time.perf_counter() - start, 1)
         text_html = inline_code_html(text)

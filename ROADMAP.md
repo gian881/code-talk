@@ -77,3 +77,8 @@
 - uma página só para o professor, com todas as runs, lida de
   recordings/registro.jsonl: texto ouvido, áudio, veredito, confiança, sinais e
   alertas; ele confirma ou corrige o veredito (vira dado para o fine-tuning).
+- [x] feita em 18/11 (/professor): runs por sessão, áudio, veredito, sinais,
+      alertas e revisão (recordings/revisoes.jsonl, sem apagar o da Laya).
+- [ ] login de professor: hoje qualquer aparelho no Tailscale abre /professor.
+- [ ] junto com o login: botão para baixar o registro (CSV, com as revisões
+      aplicadas). Só com login, porque tem dados dos alunos (LGPD).
