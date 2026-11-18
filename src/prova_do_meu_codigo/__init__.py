@@ -17,13 +17,15 @@ from .demo import DEMO_DIR, answer_path, next_demo_number, wait_for_file
 from .followup import FollowUpGenerator
 from .judge import Judge, Verdict
 from .question import FACTORIAL, Question
-from .transcription import Transcriber
+from .transcription import NoSpeechError, Transcriber, Transcript
 
 __all__ = [
     "FollowUpGenerator",
     "Judge",
+    "NoSpeechError",
     "Question",
     "Transcriber",
+    "Transcript",
     "Verdict",
     "load_audio",
     "main",
@@ -67,17 +69,24 @@ class Pipeline:
         self.follow_up = FollowUpGenerator()
         self.follow_up.warm_up()
 
-    def answer(self, question: Question, path: Path) -> tuple[Verdict, str]:
-        """Transcreve e julga uma resposta; devolve o veredito e o texto ouvido."""
+    def answer(self, question: Question, path: Path) -> tuple[Verdict, Transcript]:
+        """Transcreve e julga uma resposta; devolve o veredito e a transcrição.
+
+        Sem fala no áudio, levanta NoSpeechError antes de julgar.
+        """
         t0 = time.perf_counter()
         audio = load_audio(path)
-        text = self.transcriber.transcribe(audio)
+        try:
+            transcript = self.transcriber.transcribe(audio)
+        except NoSpeechError:
+            print(f"\n🎙  {path.name}\n   não ouvi fala nenhuma: precisa regravar")
+            raise
         t1 = time.perf_counter()
-        verdict = self.judge.judge(question, text)
+        verdict = self.judge.judge(question, transcript.text)
         t2 = time.perf_counter()
-        _print_verdict(path, text, verdict)
+        _print_verdict(path, transcript.text, verdict)
         print(f"   tempo:    voz→texto {t1 - t0:.1f} s · juiz {t2 - t1:.2f} s")
-        return verdict, text
+        return verdict, transcript
 
 
 def _print_verdict(path: Path, text: str, verdict: Verdict) -> None:
@@ -132,9 +141,9 @@ def main() -> None:
     if demo is not None:
         first = answer_path(DEMO_DIR, demo, 1)
         wait_for_file(first)
-    verdict, text = pipeline.answer(question, first)
+    verdict, transcript = pipeline.answer(question, first)
     verdicts = [verdict]
-    _follow_up(pipeline, question, text)
+    _follow_up(pipeline, question, transcript.text)
 
     second = _second_path(options, demo)
     if second is not None:

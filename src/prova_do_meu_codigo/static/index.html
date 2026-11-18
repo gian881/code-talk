@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Página da demo no celular, em forma de chat: pergunta, áudio, veredito e seguimento. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prova do meu código</title>
+<style id="code-css"></style>
+<style>
+/* tema escuro; as cores dos rótulos sempre vêm com o texto (certo, parcial, errado) */
+:root { color-scheme:dark; --bg:#0f1729; --surface:#1b2640; --line:#2c3a5a; --text:#e8ecf4; --muted:#a7b2c8; --accent:#e0663a; --warm:#f2a65a; --me:#24406b; --ok:#1f7a45; --mid:#f2b347; --bad:#c0392b; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+header { position:sticky; top:0; background:var(--surface); color:var(--text); border-bottom:1px solid var(--line); padding:12px 16px; font-weight:600; z-index:2; }
+header small { display:block; font-weight:400; color:var(--muted); font-size:13px; }
+#chat { max-width:600px; margin:0 auto; padding:12px 12px 140px; display:flex; flex-direction:column; gap:10px; }
+.msg { max-width:88%; padding:10px 14px; border-radius:16px; line-height:1.4; font-size:16px; }
+.bot { align-self:flex-start; background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:4px; }
+.me { align-self:flex-end; background:var(--me); border-bottom-right-radius:4px; }
+.follow { background:var(--warm); color:#1a1206; border:0; }
+.follow .meta { color:#4a3412; }
+.warn { background:#3b1d14; border:1px solid var(--accent); }
+.msg audio { width:100%; height:36px; margin-bottom:6px; }
+.code { border-radius:10px; overflow-x:auto; font-size:14px; }
+.code pre { margin:0; padding:12px; }
+.inline { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em; padding:1px 6px; border-radius:6px; background:#272822; color:#f8f8f2; white-space:nowrap; }
+.tag { display:inline-block; margin-top:6px; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+.tag.certo { background:var(--ok); color:#fff; }
+.tag.parcial { background:var(--mid); color:#1a1206; }
+.tag.errado { background:var(--bad); color:#fff; }
+.meta { font-size:12px; color:var(--muted); margin-top:4px; }
+.points { font-size:24px; font-weight:700; }
+#bar { position:fixed; left:0; right:0; bottom:0; background:var(--surface); border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); }
+#bar .inner { max-width:600px; margin:0 auto; display:flex; gap:8px; align-items:center; }
+button { border:0; border-radius:999px; padding:14px 18px; font-size:16px; font-weight:600; background:var(--warm); color:#1a1206; }
+button.main { flex:1; }
+button.rec { background:var(--accent); color:#fff; }
+button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+button:disabled { opacity:.5; }
+#preview { flex:1; height:40px; }
+#status { max-width:600px; margin:0 auto 6px; font-size:13px; color:var(--muted); text-align:center; }
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>Prova do meu código<small id="concept">carregando…</small></header>
+<div id="chat"></div>
+<div id="bar">
+  <p id="status"></p>
+  <div class="inner" id="idle"><button class="main" id="record">🎙 Gravar resposta</button><button class="ghost" id="pick">📎</button><input type="file" id="file" accept="audio/*" class="hidden" /></div>
+  <div class="inner hidden" id="recording"><button class="ghost" id="cancel">✖</button><button class="main rec" id="stop">⏹ Parar · <span id="timer">0:00</span></button></div>
+  <div class="inner hidden" id="review"><button class="ghost" id="discard">🗑</button><audio id="preview" controls></audio><button id="send">➤</button></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const session = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
+let step = 1, recorder = null, chunks = [], take = null, timer = null;
+let rerecords = 0, leftPage = 0, shownAt = 0, source = "gravado";
+
+function bar(state) {  // idle | recording | review | busy
+  for (const id of ["idle", "recording", "review"]) $(id).classList.toggle("hidden", id !== (state === "busy" ? "idle" : state));
+  $("record").disabled = $("pick").disabled = state === "busy";
+  $("record").textContent = step === 1 ? "🎙 Gravar resposta" : "🎙 Responder ao seguimento";
+}
+function say(html, cls = "bot") {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.innerHTML = html;
+  $("chat").appendChild(div);
+  div.scrollIntoView({ behavior: "smooth", block: "end" });
+  return div;
+}
+function esc(text) { const d = document.createElement("div"); d.textContent = text; return d.innerHTML; }
+function asked() { shownAt = Date.now(); rerecords = 0; leftPage = 0; }
+
+document.addEventListener("visibilitychange", () => { if (document.hidden && shownAt) leftPage++; });
+
+fetch("api/question").then((r) => r.json()).then((q) => {
+  $("concept").textContent = q.concept;
+  $("code-css").textContent = q.snippet_css;
+  say(`<div class="meta">da sua entrega</div>${q.snippet_html}`);
+  say(q.text_html);
+  asked();
+  bar("idle");
+});
+
+$("record").onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream);
+    chunks = [];
+    recorder.ondataavailable = (e) => chunks.push(e.data);
+    recorder.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      clearInterval(timer);
+      if (!recorder.keep) return bar("idle");
+      take = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+      $("preview").src = URL.createObjectURL(take);
+      source = "gravado";
+      bar("review");
+    };
+    recorder.start();
+    const t0 = Date.now();
+    timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("timer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 250);
+    $("timer").textContent = "0:00";
+    $("status").textContent = "";
+    bar("recording");
+  } catch (err) {
+    $("status").textContent = `sem microfone (${err.name}): use o 📎 para enviar um áudio`;
+  }
+};
+$("stop").onclick = () => { recorder.keep = true; recorder.stop(); };
+$("cancel").onclick = () => { recorder.keep = false; recorder.stop(); rerecords++; };
+$("discard").onclick = () => { take = null; rerecords++; $("status").textContent = `regravações: ${rerecords}`; bar("idle"); };
+$("pick").onclick = () => $("file").click();
+$("file").onchange = (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  take = file; source = "arquivo";
+  $("preview").src = URL.createObjectURL(file);
+  bar("review");
+};
+$("send").onclick = () => send();
+
+async function send() {
+  const type = take.type || "audio/webm";
+  const ext = type.includes("mp4") || type.includes("m4a") ? ".m4a" : type.includes("ogg") ? ".ogg" : ".webm";
+  const mine = say(`<audio controls src="${URL.createObjectURL(take)}"></audio><div class="meta">enviando…</div>`, "me");
+  const form = new FormData();
+  form.append("audio", take, take.name || "resposta" + ext);
+  for (const [k, v] of Object.entries({ step, session, rerecords, left_page: leftPage, source, reaction_ms: Date.now() - shownAt })) form.append(k, v);
+  bar("busy");
+  $("status").textContent = "processando: voz → texto → juiz…";
+  try {
+    const res = await fetch("api/answer", { method: "POST", body: form });
+    if (res.status === 422) {
+      mine.querySelector(".meta").textContent = "não deu para entender";
+      say("Não consegui entender seu áudio, tente gravar novamente.", "bot warn");
+      rerecords++;
+      $("status").textContent = `regravações: ${rerecords}`;
+      return bar("idle");
+    }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    show(await res.json(), mine);
+  } catch (err) {
+    mine.querySelector(".meta").textContent = "falhou";
+    say(`Algo deu errado no servidor (${esc(err.message)}). Tente enviar de novo.`, "bot warn");
+    $("status").textContent = "";
+    bar("idle");
+  }
+}
+
+async function followUp() {
+  const bubble = say("💬 pensando na próxima pergunta…", "bot follow");
+  const form = new FormData();
+  form.append("session", session);
+  try {
+    const res = await fetch("api/follow-up", { method: "POST", body: form });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const f = await res.json();
+    bubble.innerHTML = `💬 ${f.follow_up_html}<div class="meta">${f.seconds} s</div>`;
+    step = 2;
+    asked();
+    bar("idle");
+  } catch (err) {
+    bubble.textContent = `Não consegui gerar a próxima pergunta (${err.message}).`;
+    bubble.className = "msg bot warn";
+  }
+}
+
+function show(r, mine) {
+  const pct = Math.round(r.confidence * 100);
+  const review = r.needs_teacher_review ? ` · vai para o professor (confiança ${pct}%)` : "";
+  const redo = rerecords ? ` · regravou ${rerecords}×` : "";
+  mine.querySelector(".meta").outerHTML = `“${esc(r.heard)}”<br><span class="tag ${r.label}">${r.label}</span><div class="meta">${r.seconds} s${review}${redo}</div>`;
+  $("status").textContent = "";
+  if (step === 1) return followUp();
+  say(`Pontos da pergunta (provisórios)<div class="points">${r.points.toFixed(2).replace(".", ",")} de 1</div>`);
+  $("status").textContent = "fim · recarregue a página para outra demo";
+  $("idle").classList.add("hidden");
+}
+</script>
+</body>
+</html>

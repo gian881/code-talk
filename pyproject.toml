@@ -8,14 +8,19 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.164.0",
     "faster-whisper>=1.2.1",
     "laya>=0.4.35",
     "ollama>=0.6.3",
+    "pygments>=2.21.0",
+    "python-multipart>=0.0.34",
     "torch>=2.15.0",
+    "uvicorn[standard]>=0.54.0",
 ]
 
 [project.scripts]
 prova-do-meu-codigo = "prova_do_meu_codigo:main"
+prova-web = "prova_do_meu_codigo.web:run"
 
 [build-system]
 requires = ["uv_build>=0.10.4,<0.11.0"]
@@ -31,6 +36,7 @@ explicit = true
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.1",
     "pytest>=9.2.0",
     "ruff>=0.17.5",
     "ty>=0.0.105",
