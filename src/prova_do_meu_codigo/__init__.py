@@ -77,7 +77,7 @@ class Pipeline:
         t0 = time.perf_counter()
         audio = load_audio(path)
         try:
-            transcript = self.transcriber.transcribe(audio)
+            transcript = self.transcriber.transcribe(audio, question.hotwords or None)
         except NoSpeechError:
             print(f"\n🎙  {path.name}\n   não ouvi fala nenhuma: precisa regravar")
             raise

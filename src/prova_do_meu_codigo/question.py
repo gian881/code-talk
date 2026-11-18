@@ -15,6 +15,8 @@ class Question:
     snippet: str
     text: str
     expected_answer: str
+    # termos do conceito que o Whisper deve reconhecer (vazio: sem dica)
+    hotwords: str = ""
 
 
 FACTORIAL = Question(
@@ -34,4 +36,5 @@ FACTORIAL = Question(
         "e nunca chega a zero. Cada chamada ocupa espaço na pilha de chamadas até "
         "estourar, e o Python lança RecursionError."
     ),
+    hotwords="chama ela mesma, RecursionError, caso base",
 )
