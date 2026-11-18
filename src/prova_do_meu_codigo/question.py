@@ -36,5 +36,10 @@ FACTORIAL = Question(
         "e nunca chega a zero. Cada chamada ocupa espaço na pilha de chamadas até "
         "estourar, e o Python lança RecursionError."
     ),
-    hotwords="chama ela mesma, RecursionError, caso base",
+    # "condição de parada" repetida pesa mais (sem isso: "acontecendo parada");
+    # sem "não tem" na dica, para não puxar uma negação que o aluno não disse
+    hotwords=(
+        "condição de parada, condição de parada, chama ela mesma, "
+        "RecursionError, caso base, pilha de chamadas, stack overflow"
+    ),
 )

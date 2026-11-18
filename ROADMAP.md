@@ -82,3 +82,15 @@
 - [ ] login de professor: hoje qualquer aparelho no Tailscale abre /professor.
 - [ ] junto com o login: botão para baixar o registro (CSV, com as revisões
       aplicadas). Só com login, porque tem dados dos alunos (LGPD).
+
+## palavras-chave do Whisper geradas por LLM (ideia de 18/11)
+
+- hoje a lista é fixa, escrita à mão para a pergunta do fatorial
+  (`question.py`): "condição de parada" repetida, "chama ela mesma",
+  "RecursionError", "caso base".
+- no sistema completo cada pergunta tem um conceito: um LLM sugere os termos a
+  partir do trecho de código, da pergunta e da resposta esperada.
+- cuidados medidos em 18/11, nos 4 áudios de teste: termo repetido pesa mais
+  ("condição de parada" só corrigiu repetido); não pôr negação na dica ("não
+  tem …" pode virar o sentido do que o aluno disse); conferir que as respostas
+  erradas continuam erradas depois da dica.
