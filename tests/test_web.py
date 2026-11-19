@@ -122,3 +122,13 @@ def test_answer_returns_signals_and_writes_the_log(
     assert signals["alerts"] == []
     log = (tmp_path / "registro.jsonl").read_text()
     assert '"session": "s1"' in log
+
+
+def test_shared_theme_files_are_served(client: TestClient) -> None:
+    # as duas páginas usam o mesmo tema (claro/escuro), servido de static/
+    css = client.get("/static/theme.css")
+    assert css.status_code == 200
+    assert "light-dark(" in css.text
+    assert client.get("/static/theme.js").status_code == 200
+    for page in ("/", "/professor"):
+        assert 'href="static/theme.css"' in client.get(page).text

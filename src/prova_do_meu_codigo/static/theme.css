@@ -1,0 +1,174 @@
+/* Tema das duas páginas: segue o claro/escuro do sistema; o botão do topo troca.
+   O <meta name="color-scheme"> é a fonte da verdade (theme.js só o atualiza). */
+:root {
+    color-scheme: light dark;
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+    }
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+    }
+
+    /* contraste WCAG conferido nos dois temas (texto 4,5:1, bordas 3:1) */
+    --bg: light-dark(#f4f6fb, #0f1729);
+    --surface: light-dark(#ffffff, #1b2640);
+    --line: light-dark(#d5dbe7, #2c3a5a);
+    --border: light-dark(#6b7690, #7a89a8);
+    --text: light-dark(#142033, #e8ecf4);
+    --muted: light-dark(#3f4b63, #ccd5e6);
+    --accent: #e0663a;
+    --warm: #f2a65a;
+    --points: light-dark(#9a3f06, #f2a65a);
+    --me: light-dark(#dce8fb, #24406b);
+    --alert: light-dark(#b42318, #ffb199);
+    --warn-bubble: light-dark(#fde8e1, #3b1d14);
+    --on-color: #1a1206;
+
+    /* rótulos: fundo, texto sobre o fundo e "tinta" (texto/borda sobre o cartão) */
+    --ok: light-dark(#15803d, #3fcf7a);
+    --on-ok: light-dark(#ffffff, #1a1206);
+    --ok-ink: light-dark(#15803d, #3fcf7a);
+    --mid: #f5c518;
+    --on-mid: #1a1206;
+    --mid-ink: light-dark(#8a5a00, #f5c518);
+    --bad: light-dark(#c81e1e, #ff5c5c);
+    --on-bad: light-dark(#ffffff, #1a1206);
+    --bad-ink: light-dark(#c81e1e, #ff5c5c);
+    --warn: light-dark(#c2410c, #ff8c42);
+    --on-warn: light-dark(#ffffff, #1a1206);
+    --warn-ink: light-dark(#c2410c, #ff8c42);
+
+    /* alvo mínimo: 24 px no mouse, 44 px no toque */
+    --target-size: 24px;
+    @media (pointer: coarse) {
+        --target-size: 44px;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* cada rótulo define suas cores uma vez; etiqueta, barra e botões só as usam:
+   --fill fundo, --on texto sobre o fundo, --ink texto/borda sobre o cartão */
+.certo {
+    --fill: var(--ok);
+    --on: var(--on-ok);
+    --ink: var(--ok-ink);
+    --edge: var(--ok);
+}
+.parcial {
+    --fill: var(--mid);
+    --on: var(--on-mid);
+    --ink: var(--mid-ink);
+    --edge: var(--mid-ink); /* o amarelo some no tema claro sem a borda */
+}
+.errado {
+    --fill: var(--bad);
+    --on: var(--on-bad);
+    --ink: var(--bad-ink);
+    --edge: var(--bad);
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--fill);
+    color: var(--on);
+}
+
+.alert {
+    color: var(--alert);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* foco do teclado sempre visível (contraste acima de 15:1 nos dois temas) */
+:where(a, button, input, audio, [tabindex]):focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+:where(button) {
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
+}
+
+/* botão de tema: mostra só a ação que faz sentido agora (lua no claro, sol no escuro) */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    padding: 6px;
+    cursor: pointer;
+    & svg {
+        width: 20px;
+        height: 20px;
+    }
+    & .to-light {
+        display: none;
+    }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle {
+    & .to-dark {
+        display: none;
+    }
+    & .to-light {
+        display: inline-flex;
+    }
+}
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+        .theme-toggle {
+        & .to-dark {
+            display: none;
+        }
+        & .to-light {
+            display: inline-flex;
+        }
+    }
+}
+
+/* texto só para o leitor de tela */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* alto contraste do Windows: os fundos coloridos somem, a borda marca o rótulo */
+@media (forced-colors: active) {
+    .tag,
+    .bar span,
+    .low-badge {
+        border: 2px solid CanvasText;
+    }
+    /* botão de avaliação selecionado (página do professor) */
+    .review button.on {
+        border: 2px solid Highlight;
+        outline: 2px solid Highlight;
+    }
+}

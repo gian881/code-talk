@@ -4,184 +4,22 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Prova do meu código · professor</title>
-<style>
-:root { color-scheme:dark; --bg:#0f1729; --surface:#1b2640; --line:#2c3a5a; --border:#7a89a8; --on-color:#1a1206; --text:#e8ecf4; --muted:#ccd5e6; --accent:#e0663a; --warm:#f2a65a; --ok:#3fcf7a; --mid:#f5c518; --bad:#ff5c5c; --warn:#ff8c42; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
-header { position:sticky; top:0; background:var(--surface); border-bottom:1px solid var(--line); padding:12px 16px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; z-index:2; }
-header h1 { font-size:18px; margin:0; flex:1; min-width:200px; }
-header label { cursor:pointer; font-size:14px; color:var(--muted); }
-main { max-width:860px; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:16px; }
-.run { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; }
-.run.flag { border-color:var(--warn); }
-.head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
-.head b { font-size:16px; display:block; }
-.muted { color:var(--muted); font-size:14px; }
-.points { font-weight:700; color:var(--warm); font-size:28px; line-height:1; }
-.answer { border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
-.answer audio { width:100%; height:36px; }
-.heard { margin:6px 0; }
-.question { margin:6px 0; font-weight:600; }
-.confidence { color:var(--text); font-size:15px; font-weight:600; white-space:nowrap; }
-/* confiança abaixo do limiar: cor de aviso + ícone (a cor sozinha não basta) */
-.confidence.low { color:var(--warn); display:inline-flex; align-items:center; gap:4px; }
-.confidence svg, .low-badge svg { width:18px; height:18px; flex:none; }
-.head-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:flex-end; }
-.low-badge { display:inline-flex; align-items:center; gap:6px; color:var(--on-color); background:var(--warn); border:1px solid var(--warn); border-radius:999px; padding:3px 10px; font-size:14px; font-weight:600; }
-.laya { display:flex; align-items:center; gap:10px; margin:6px 0; }
-.bar { flex:1; display:flex; height:20px; border-radius:999px; background:var(--line); }
-.bar span { position:relative; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; white-space:nowrap; cursor:default; }
-.bar span:first-child { border-radius:999px 0 0 999px; }
-.bar span:last-child { border-radius:0 999px 999px 0; }
-/* balão com a % ao passar o mouse; aparece na hora, sem o atraso do title */
-.signals { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:8px; color:var(--text); font-size:15px; }
-.signals span { display:inline-flex; align-items:center; gap:6px; }
-.signals svg { width:18px; height:18px; flex:none; }
-.bar span:hover::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); padding:3px 8px; border-radius:6px; background:var(--text); color:var(--bg); font-size:12px; z-index:1; }
-.bar .certo { background:var(--ok); color:var(--on-color); }
-.bar .parcial { background:var(--mid); color:#1a1206; }
-.bar .errado { background:var(--bad); color:var(--on-color); }
-.tag { display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:600; }
-.tag.certo { background:var(--ok); color:var(--on-color); }
-.tag.parcial { background:var(--mid); color:#1a1206; }
-.tag.errado { background:var(--bad); color:var(--on-color); }
-.alert { color:#ffb199; font-size:13px; font-weight:600; margin-top:4px; }
-.review { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px; font-size:14px; color:var(--muted); }
-.review button { cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:6px 12px; font-size:13px; }
-/* hover: a borda ganha a cor do rótulo */
-.review button[data-label="certo"]:not(.on):hover { border-color:var(--ok); color:var(--ok); }
-.review button[data-label="parcial"]:not(.on):hover { border-color:var(--mid); color:var(--mid); }
-.review button[data-label="errado"]:not(.on):hover { border-color:var(--bad); color:var(--bad); }
-/* selecionado: fundo na cor do rótulo, texto escuro */
-.review button.on { color:var(--on-color); font-weight:600; }
-.review button.on[data-label="certo"] { border-color:var(--ok); background:var(--ok); }
-.review button.on[data-label="parcial"] { border-color:var(--mid); background:var(--mid); }
-.review button.on[data-label="errado"] { border-color:var(--bad); background:var(--bad); }
-.empty { color:var(--muted); text-align:center; padding:40px 0; }
-</style>
+<meta name="color-scheme" content="light dark" />
+<!-- aplica o tema guardado antes de desenhar, para não piscar o tema errado -->
+<script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark"; } catch {}</script>
+<link rel="stylesheet" href="static/theme.css" />
+<title>Code Talk · professor</title>
+<link rel="stylesheet" href="static/professor.css" />
 </head>
 <body>
 <header>
-  <h1>Prova do meu código · professor</h1>
+  <h1>Code Talk · professor</h1>
   <label><input type="checkbox" id="only" /> só o que precisa de atenção</label>
   <span class="muted" id="count"></span>
+  <button type="button" class="theme-toggle"><span class="to-dark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="visually-hidden">Mudar para o tema escuro</span></span><span class="to-light"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span class="visually-hidden">Mudar para o tema claro</span></span></button>
 </header>
 <main id="runs"><p class="empty">carregando…</p></main>
-<script>
-// nota sem zeros sobrando: 1 → "1", 0.5 → "0,5", 0.75 → "0,75"
-const score = (p) => String(Math.round(p * 100) / 100).replace(".", ",");
-const $ = (id) => document.getElementById(id);
-const esc = (t) => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
-const pct = (v) => `${Math.round((v ?? 0) * 100)}%`;
-// "2026-11-18T12:32:48" → "18/11/2026 12:32"
-const day = (at) => `${(at ?? "").slice(0, 10).split("-").reverse().join("/")} ${(at ?? "").slice(11, 16)}`;
-let runs = [];
-
-// runs antigas ainda trazem "saiu da página" como alerta: agora é só sinal
-const visibleAlerts = (a) => (a.signals?.alerts ?? []).filter((t) => !t.startsWith("saiu da página"));
-// confiança baixa só pede atenção enquanto o professor não revisou
-const needsReview = (a) => a.verdict?.needs_teacher_review && !a.review;
-
-function attention(run) {
-  return run.answers.some((a) => needsReview(a) || visibleAlerts(a).length);
-}
-
-// aviso ao lado da nota: em qual pergunta a Laya ficou insegura
-function lowBadge(run) {
-  const steps = run.answers.filter(needsReview).map((a) => `${a.step}ª`);
-  if (!steps.length) return "";
-  const which = steps.join(" e ");
-  return `<span class="low-badge">${icon("alert")}confiança baixa na ${which} pergunta</span>`;
-}
-
-// uma barra só, dividida em certo (verde), parcial (laranja) e errado (vermelho);
-// o número aparece dentro do pedaço quando cabe, e sempre ao passar o mouse
-function bar(probs) {
-  const parts = ["certo", "parcial", "errado"].map((k) => {
-    const p = probs?.[k] ?? 0;
-    const label = p >= 0.12 ? pct(p) : "";
-    return `<span class="${k}" style="width:${p * 100}%" data-tip="${k} ${pct(p)}">${label}</span>`;
-  });
-  return `<div class="bar" role="img" aria-label="probabilidades da Laya">${parts.join("")}</div>`;
-}
-
-// ícones do Lucide (lucide.dev, licença ISC, v0.468.0) embutidos: a página
-// funciona sem internet, como o resto do projeto
-const ICONS = {
-  timer: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
-  rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
-  earOff: '<path d="M6 18.5a3.5 3.5 0 1 0 7 0c0-1.57.92-2.52 2.04-3.46"/><path d="M6 8.5c0-.75.13-1.47.36-2.14"/><path d="M8.8 3.15A6.5 6.5 0 0 1 19 8.5c0 1.63-.44 2.81-1.09 3.76"/><path d="M12.5 6A2.5 2.5 0 0 1 15 8.5M10 13a2 2 0 0 0 1.82-1.18"/><line x1="2" x2="22" y1="2" y2="22"/>',
-  logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
-  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
-  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-  pause: '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
-};
-const icon = (name) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
-
-// um ícone por sinal, sempre com o texto ao lado (o ícone sozinho não explica);
-// sinal zerado não aparece ("gravado" é o normal, só "arquivo" aparece)
-const num = (v) => String(v).replace(".", ",");
-function signalsHtml(s, audioSeconds) {
-  // runs antigas não têm a duração do áudio: mostra só o total
-  const audio = audioSeconds ? ` <b>(${esc(num(audioSeconds))} s de áudio)</b>` : "";
-  const items = [
-    ["timer", s.reaction_seconds, `${num(s.reaction_seconds)} s até enviar`, audio],
-    ["rotate", s.rerecords, `regravou ${s.rerecords}×`],
-    ["earOff", s.no_speech, `não entendido ${s.no_speech}×`],
-    ["logOut", s.left_page, `saiu da página ${s.left_page}×`],
-    ["upload", s.source === "arquivo" ? 1 : 0, "enviou arquivo em vez de gravar"],
-    ["pause", s.longest_pause, `maior pausa ${num(s.longest_pause)} s`],
-  ].filter(([, value]) => value);
-  return `<div class="signals">${items.map(([name, , text, extra = ""]) => `<span>${icon(name)}${esc(text)}${extra}</span>`).join("")}</div>`;
-}
-
-function answerHtml(run, a) {
-  const v = a.verdict ?? {}, s = a.signals ?? {};
-  const alerts = visibleAlerts(a).map((t) => `<div class="alert">⚠ ${esc(t)}</div>`).join("");
-  const low = v.needs_teacher_review;
-  const confidence = `<span class="confidence${low ? " low" : ""}">${low ? icon("alert") : ""}confiança ${pct(v.confidence)}</span>`;
-  const buttons = ["certo", "parcial", "errado"].map((l) => `<button class="${a.review === l ? "on" : ""}" data-session="${esc(run.session)}" data-step="${a.step}" data-label="${l}">${l}</button>`).join("");
-  return `<div class="answer">
-    <div class="question">${a.question ? esc(a.question) : '<span class="muted">(pergunta não registrada nesta run)</span>'}</div>
-    <audio controls preload="none" src="api/audio/${encodeURIComponent(a.audio)}"></audio>
-    <div class="heard">“${esc(a.heard)}”</div>
-    <div class="laya"><span class="tag ${esc(v.label)}">Laya: ${esc(v.label)}</span>${bar(v.probabilities)}${confidence}</div>
-    ${alerts}
-    ${signalsHtml(s, a.audio_seconds)}
-    <div class="review">sua avaliação: ${buttons}${a.review ? "" : " <span>(sem revisão)</span>"}</div>
-  </div>`;
-}
-
-function render() {
-  const shown = $("only").checked ? runs.filter(attention) : runs;
-  $("count").textContent = `${shown.length} de ${runs.length} runs`;
-  if (!shown.length) { $("runs").innerHTML = `<p class="empty">nenhuma run${$("only").checked ? " precisando de atenção" : " ainda"}.</p>`; return; }
-  $("runs").innerHTML = shown.map((run) => `<section class="run ${attention(run) ? "flag" : ""}">
-    <div class="head"><div><b>Sessão ${esc(run.session)}</b><span class="muted">${esc(day(run.at))}</span></div>
-    <div class="head-right">${lowBadge(run)}<span class="points">${run.points == null ? "—" : score(run.points)}</span></div></div>
-    ${run.answers.map((a) => answerHtml(run, a)).join("")}
-  </section>`).join("");
-}
-
-async function load() {
-  runs = await (await fetch("api/runs")).json();
-  render();
-}
-
-$("runs").addEventListener("click", async (e) => {
-  const b = e.target.closest("button[data-label]");
-  if (!b) return;
-  const form = new FormData();
-  for (const k of ["session", "step"]) form.append(k, b.dataset[k]);
-  // clicar no botão já selecionado desfaz a avaliação
-  form.append("label", b.classList.contains("on") ? "" : b.dataset.label);
-  await fetch("api/review", { method: "POST", body: form });
-  load();
-});
-$("only").onchange = render;
-load();
-setInterval(load, 10000);  // novas respostas aparecem sozinhas
-</script>
+<script type="module" src="static/professor.js"></script>
+<script type="module" src="static/theme.js"></script>
 </body>
 </html>

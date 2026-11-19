@@ -12,6 +12,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from .highlight import highlighted_block, inline_code_html
 from .judge import Verdict
@@ -42,7 +43,7 @@ class Engine(Protocol):
 
 
 def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
-    app = FastAPI(title="Prova do meu código")
+    app = FastAPI(title="Code Talk")
     sessions: dict[str, list[Verdict]] = {}
     heard: dict[str, str] = {}  # o último texto ouvido em cada sessão
     asked: dict[str, str] = {}  # o seguimento feito em cada sessão (pergunta 2)
@@ -59,6 +60,8 @@ def create_app(engine: Engine, question: Question = FACTORIAL) -> FastAPI:
 
     # a pasta é lida na hora de cada pedido (os testes trocam RECORDINGS)
     app.include_router(make_router(lambda: RECORDINGS))
+    # arquivos que as duas páginas dividem (tema claro/escuro)
+    app.mount("/static", StaticFiles(directory=PAGE.parent), name="static")
 
     @app.get("/")
     def page() -> FileResponse:

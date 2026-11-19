@@ -1,0 +1,165 @@
+/* Estilo da página do aluno (chat no celular); cores e rótulos em theme.css. */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+}
+header small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 14px;
+}
+#chat {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px 12px 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.msg {
+    max-width: 88%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    line-height: 1.4;
+    font-size: 16px;
+}
+.msg audio {
+    width: 100%;
+    height: 36px;
+    margin-bottom: 6px;
+}
+.bot {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 4px;
+}
+.me {
+    align-self: flex-end;
+    background: var(--me);
+    border-bottom-right-radius: 4px;
+}
+.follow {
+    background: var(--warm);
+    color: var(--on-color);
+    border: 0;
+}
+.follow .meta {
+    color: #4a3412;
+}
+.warn {
+    background: var(--warn-bubble);
+    border: 1px solid var(--accent);
+}
+/* enquanto o LLM pensa: o balão pulsa devagar (1,6 s por ciclo, sem piscar);
+   só liga para quem não pediu menos movimento no sistema */
+@keyframes pulse {
+    50% {
+        opacity: 0.55;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .thinking {
+        animation: pulse 1.6s ease-in-out infinite;
+    }
+}
+/* o código vem colorido (Monokai) e fica escuro nos dois temas, como num editor */
+.code {
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 14px;
+}
+.code pre {
+    margin: 0;
+    padding: 12px;
+}
+.inline {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #272822;
+    color: #f8f8f2;
+    white-space: nowrap;
+}
+.tag {
+    margin-top: 6px;
+}
+.meta {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+.points {
+    font-size: 24px;
+    font-weight: 700;
+}
+#bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+}
+#bar .inner {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+#status {
+    max-width: 600px;
+    margin: 0 auto 6px;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+}
+#preview {
+    flex: 1;
+    height: 40px;
+}
+button {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--warm);
+    color: var(--on-color);
+    cursor: pointer;
+}
+button.main {
+    flex: 1;
+}
+button.rec {
+    background: var(--accent);
+}
+button.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.hidden {
+    display: none !important;
+}
+/* o foco não fica escondido atrás da barra fixa de baixo */
+html {
+    scroll-padding-bottom: 140px;
+}

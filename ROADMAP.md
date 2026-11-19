@@ -1,4 +1,4 @@
-# roadmap · prova do meu código
+# roadmap · Code Talk
 
 > o que vem depois do protótipo do sem2. ordem ainda não decidida.
 
@@ -94,3 +94,11 @@
   ("condição de parada" só corrigiu repetido); não pôr negação na dica ("não
   tem …" pode virar o sentido do que o aluno disse); conferir que as respostas
   erradas continuam erradas depois da dica.
+
+## feedback para o aluno no fim (ideia de 18/11)
+
+- hoje, ao terminar as 2 respostas, o aluno vê só a nota provisória (ex.: "0,5
+  de 1"); não recebe nenhum retorno sobre o que acertou ou o que faltou.
+- [ ] no fim, um feedback curto: o que ficou bom, o que faltou (ex.: "faltou
+      citar o RecursionError") e onde estudar; só depois da revisão do
+      professor, ou marcado como provisório enquanto ela não vem.
