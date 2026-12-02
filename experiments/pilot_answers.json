@@ -1,0 +1,173 @@
+{
+  "note": "sintético, rótulos a revisar",
+  "answers": [
+    {
+      "id": "cond-01",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "Explicou bem. O else é essencial para quando a pessoa não atinge a maioridade, então informa que é menor de idade. Sem ele, ficaria esquecido de avisar sobre essa situação. Parece fazer todo o sentido."
+    },
+    {
+      "id": "cond-02",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "O bloco 'else' é necessário para lidar com o que acontece quando a condição 'idade >= 18' não é verdadeira. Sem ele, o programa não diria nada se a pessoa não fosse maior de idade."
+    },
+    {
+      "id": "cond-03",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "O 'else' é necessário porque senão o código não diria ao usuário que é menor de idade quando a idade é menor que 18. Sem ele, ficaria apenas dizendo que é maior de idade. Isso ajuda a fornecer um feedback completo para quem está lendo o código."
+    },
+    {
+      "id": "cond-04",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "Eu acho que o else é necessário porque, sem ele, quando a idade for menor que 18, não teríamos um caso padrão para informar que é menor de idade. O else serve como uma espécie de fallback para quando todas as condições anteriores não se aplicam."
+    },
+    {
+      "id": "cond-05",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "Poxa, falei que o else é pra quando a pessoa é menor de idade. Mas não expliquei direito que sem ele, não sabemos dizer que a pessoa é maior de idade quando realmente é. Preciso ajustar pra não deixar ninguém duvidar daquilo."
+    },
+    {
+      "id": "cond-06",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "A resposta do aluno está quase certa, mas faltou mencionar que sem o bloco 'else', o código não lidaria com a situação onde a idade é menor que 18, o que poderia causar um erro. Portanto, o 'else' é essencial para garantir que sempre a informação de idade é mostrada."
+    },
+    {
+      "id": "cond-07",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "O bloco 'else' é importante porque ele permite que mostremos a mensagem que a pessoa é menor de idade quando a condição de maioridade não é atendida. Mas falta mencionar que sem o 'else', o código não lidaria adequadamente com situações em que a idade é exatamente 18, que também seria menor de idade. Então, o 'else' é fundamental para garantir que todas as situações possíveis sejam tratadas corretamente."
+    },
+    {
+      "id": "cond-08",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "Resposta do aluno: O bloco 'else' é realmente necessário para lidar com a situação onde a idade não é igual ou maior que 18, certo? Sem ele, o código simplesmente não imprime nada quando a idade é menor que 18. Mas esqueci de mencionar que é importante ter esse bloco para informar que a pessoa é menor de idade quando a condição não é verdadeira."
+    },
+    {
+      "id": "cond-09",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "O bloco 'else' é necessário para definir a condição quando a pessoa é maior de idade, não menor. Isso cria um loop infinito no código."
+    },
+    {
+      "id": "cond-10",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "O bloco 'else' é necessário para informar quando a pessoa é maior de idade. Sem ele, não daria informações sobre quem é menor de idade."
+    },
+    {
+      "id": "cond-11",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "Ah, eu diria que o bloco 'else' é pra verificar quando a idade for menor que 18, tipo, ele só é necessário para dizer que a pessoa é maior de idade se a primeira condição não for verdadeira. Isso nem parece fazer sentido, né?"
+    },
+    {
+      "id": "cond-12",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "Me desculpa, mas eu acho que o bloco 'else' é necessário para lidar com a situação em que a pessoa já é maior de idade. Sem ele, não poderíamos dizer se a pessoa é maior ou menor de idade."
+    },
+    {
+      "id": "vet-01",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "A linha que eu preciso corrigir é `print(vetor[5])`. Por que essa linha causa um erro? A lista tem índices de 0 a 4, então o índice 5 está fora do alcance, então Python lança um IndexError. Preciso trocar o 5 por um número menor para não dar esse erro."
+    },
+    {
+      "id": "vet-02",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "Pra essa linha aqui, tá tentando acessar o índice 5 do vetor, mas o vetor só tem 5 elementos, iniciando do índice 0 até o 4. Assim, está querendo pegar algo que não existe, então Python dá um erro de IndexError."
+    },
+    {
+      "id": "vet-03",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "A linha está tentando acessar o índice 5, mas o tamanho do meu vetor é apenas 5, então ele vai dar erro. Esses vetores começam em 0, então índice 5 está fora da lista, causando um IndexError."
+    },
+    {
+      "id": "vet-04",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": null,
+      "answer": "Aqui vai a resposta em voz do aluno:\n\nAh, porque o vetor só tem 5 itens, e os índices começam de 0, então o último índice válido é 4. Tentar acessar um índice de 5 dá erro e o Python dá uma mensagem de IndexError."
+    },
+    {
+      "id": "vet-05",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "A linha está causando um erro devido ao índice 5 estar fora do range da lista, o que gera um IndexError. Mas esqueci de mencionar que ao usar índices negativos, como -1 para o último elemento, a lista poderia ter dados adicionais. Então ainda não é só o índice 5 que causa o problema."
+    },
+    {
+      "id": "vet-06",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "A linha `print(vetor[5])` deve causar um erro porque o índice 5 está fora do alcance da lista. Mas a lista `vetor` tem apenas 5 elementos, então o índice 5 é realmente um erro. Deve ser o índice 4 que deveria ser usado para acessar o 5º elemento."
+    },
+    {
+      "id": "vet-07",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "Por que essa linha causa um erro? A lista tem índices de 0 a 4, então o índice 5 deve dar erro, certo? Mas eu esqueci de dizer que mesmo assim, Python deve dar um erro diferente. Talvez um TypeError por tentar acessar um índice que não existe."
+    },
+    {
+      "id": "vet-08",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": null,
+      "answer": "A linha causa um erro porque o índice 5 está fora do alcance. Mas esqueci de mencionar que Python também gera um ValueError quando tentamos acessar um índice que não existe. Na verdade, o índice 5 não existe no nosso vetor de tamanho 5, então o ValueError é mais adequado aqui."
+    },
+    {
+      "id": "vet-09",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "Parece que na linha de print, o aluno quis fazer um print do último elemento da lista, mas esqueceu de contar. A lista tem cinco elementos, então a posição correta seria 4, não 5. Portanto, print(vetor[4]) seria a linha correta para ver o último número, que é 5."
+    },
+    {
+      "id": "vet-10",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "Ah, parece que o aluno pensou que a lista tem 6 itens, quando na verdade tem apenas 5. Foi uma confusão com o índice, aí ele disse que o índice 5 está fora do alcance, mas a lista só tem índice até 4. Parece que ele perdeu um pouco da discussão."
+    },
+    {
+      "id": "vet-11",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "Agora está tudo bem, o problema era que eu queria imprimir o quinto elemento, então tentei colocar o 5 lá. Claro que dá erro, pois o Python só conta do 0 até 4."
+    },
+    {
+      "id": "vet-12",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": null,
+      "answer": "Ah, na linha 2 pensei que queriam ver se a lista tinha mais de 6 elementos, então `print(len(vetor))` para ver o tamanho, mas infelizmente a lista só tem 5 elementos, então deve ser algum bug no Python. É sempre melhor verificar se o índice está dentro dos limites antes de tentar acessar."
+    }
+  ]
+}

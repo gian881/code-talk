@@ -1,0 +1,173 @@
+{
+  "note": "respostas sintéticas escritas por Claude (Sonnet 5.5), sem meta-texto; rótulo pretendido a revisar. 'label' é o rótulo final do aluno/professor.",
+  "answers": [
+    {
+      "id": "cond-01",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "Porque se a idade for menor que 18 a condição do if dá falso e, sem o else, o programa não imprime nada. O else é o que avisa que a pessoa é menor de idade."
+    },
+    {
+      "id": "cond-02",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "Tipo, o if só cuida de quem tem 18 ou mais. Quem não passa nessa condição cairia no vazio, então o else existe pra tratar esse outro caso e mostrar menor de idade."
+    },
+    {
+      "id": "cond-03",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "Sem o else o código só reagiria quando a idade fosse maior ou igual a dezoito. Se não fosse, ficava mudo, sem resposta nenhuma pro usuário. O else cobre o caso contrário."
+    },
+    {
+      "id": "cond-04",
+      "concept": "Estrutura Condicional",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "O else é o caminho quando o if não é verdadeiro. Aí, sem ele, uma pessoa com dezessete anos rodava o programa e não aparecia mensagem nenhuma."
+    },
+    {
+      "id": "cond-05",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": "certo",
+      "answer": "O else serve pra quando a idade não é maior ou igual a 18."
+    },
+    {
+      "id": "cond-06",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": "parcial",
+      "answer": "É pra mostrar menor de idade. Eu acho que é só pra deixar o código mais organizado."
+    },
+    {
+      "id": "cond-07",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": "parcial",
+      "answer": "O else é necessário pra ter dois caminhos, um pra quem é maior e outro pra quem não é, mas não sei dizer direito o que muda se tirar."
+    },
+    {
+      "id": "cond-08",
+      "concept": "Estrutura Condicional",
+      "intended_label": "parcial",
+      "label": "parcial",
+      "answer": "Porque o programa precisa decidir entre as duas coisas. Tem a mensagem de maior de idade e a de menor, e uma delas vai rodar."
+    },
+    {
+      "id": "cond-09",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "O else é necessário porque sem ele dá erro de sintaxe e o programa nem roda."
+    },
+    {
+      "id": "cond-10",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "Porque o else testa se a idade é maior que 18 de novo, é uma segunda verificação, tipo um segundo if."
+    },
+    {
+      "id": "cond-11",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "Acho que é por causa do print, o print precisa do else pra funcionar e imprimir na tela."
+    },
+    {
+      "id": "cond-12",
+      "concept": "Estrutura Condicional",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "Ele serve pra repetir o código até o usuário digitar uma idade válida, tipo um loop."
+    },
+    {
+      "id": "vet-01",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "A lista tem cinco elementos, mas os índices começam em zero e vão até quatro. O cinco já não existe, aí o Python dá IndexError."
+    },
+    {
+      "id": "vet-02",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "Porque o índice 5 tá fora da lista. O último é o 4, então ele tenta pegar uma posição que não existe e dá erro de índice."
+    },
+    {
+      "id": "vet-03",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "Eu contei errado: o primeiro item é o índice zero, então o quinto é o quatro. Pedir o cinco estoura o limite da lista, e o erro é index out of range."
+    },
+    {
+      "id": "vet-04",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "certo",
+      "label": "certo",
+      "answer": "O vetor tem tamanho 5, mas a última posição válida é a 4. Acessar a 5 passa do fim, aí vem o IndexError."
+    },
+    {
+      "id": "vet-05",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": "certo",
+      "answer": "Dá erro porque o índice cinco não existe na lista."
+    },
+    {
+      "id": "vet-06",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": "errado",
+      "answer": "Porque a lista só vai até o cinco e o print tá tentando pegar uma coisa além disso, aí o Python reclama."
+    },
+    {
+      "id": "vet-07",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": "parcial",
+      "answer": "Ele dá IndexError, mas não lembro direito por quê, acho que é por causa do número dentro dos colchetes."
+    },
+    {
+      "id": "vet-08",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "parcial",
+      "label": "parcial",
+      "answer": "Os índices começam do zero, então o cinco passa do tamanho. Só não sei qual erro aparece."
+    },
+    {
+      "id": "vet-09",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "Dá erro porque o print não consegue imprimir uma lista, precisava usar um for."
+    },
+    {
+      "id": "vet-10",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "É porque o índice 5 tem que ser uma string, não um número, então dá TypeError."
+    },
+    {
+      "id": "vet-11",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "A lista começa no índice 1 e vai até o 5, então o 5 existe. Acho que o erro vem de outra coisa, talvez o nome vetor."
+    },
+    {
+      "id": "vet-12",
+      "concept": "Vetores (em Python: lista)",
+      "intended_label": "errado",
+      "label": "errado",
+      "answer": "Dá erro porque vetor[5] devolve o número 5 e o print não aceita número direto."
+    }
+  ]
+}

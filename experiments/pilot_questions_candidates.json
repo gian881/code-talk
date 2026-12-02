@@ -1,0 +1,44 @@
+[
+  {
+    "concept": "Estrutura Condicional",
+    "candidate": 1,
+    "snippet": "if idade >= 18:\n    print('Maior de idade')\nelse:\n    print('Menor de idade')",
+    "question": "Por que a estrutura condicional usa `else` após o `if`?",
+    "expected_answer": "O `else` é usado para executar um bloco de código quando a condição do `if` não é verdadeira. Isso permite tratar dois possíveis casos: maior ou menor de idade."
+  },
+  {
+    "concept": "Estrutura Condicional",
+    "candidate": 2,
+    "snippet": "if idade >= 18:\n    print('Maior de idade')\nelse:\n    print('Menor de idade')",
+    "question": "Por que o bloco 'else' é necessário nesse trecho?",
+    "expected_answer": "O bloco 'else' é necessário para tratar o caso em que a condição 'idade >= 18' não é verdadeira. Sem ele, o código não informaria o usuário que a pessoa é menor de idade."
+  },
+  {
+    "concept": "Estrutura Condicional",
+    "candidate": 3,
+    "snippet": "if idade >= 18:\n    print('Maior de idade')\nelse:\n    print('Menor de idade')",
+    "question": "Por que é importante ter tanto o bloco if quanto o else nesse trecho?",
+    "expected_answer": "O bloco if verifica se a condição é verdadeira, enquanto o else executa o código se a condição for falsa. Juntos, eles garantem que uma das opções seja executada, cobrindo todos os possíveis valores de 'idade'."
+  },
+  {
+    "concept": "Vetores (em Python: lista)",
+    "candidate": 1,
+    "snippet": "idades = [25, 30, 18, 45, 22]\nfor i in range(len(idades)):\n    print(idades[i])",
+    "question": "Na sua entrega 4, linha 3: `for i in range(len(idades)):`. Por que usar `len(idades)` e não o valor 5?",
+    "expected_answer": "Usar `len(idades)` é mais seguro, pois evita erros se o tamanho da lista mudar. Se usar o valor 5, o código falhará se a lista tiver mais ou menos elementos."
+  },
+  {
+    "concept": "Vetores (em Python: lista)",
+    "candidate": 2,
+    "snippet": "vetor = [1, 2, 3, 4, 5]\nprint(vetor[5])",
+    "question": "Na linha 2, `print(vetor[5])`. Por que essa linha causa um erro?",
+    "expected_answer": "A lista tem índices de 0 a 4. O índice 5 está fora do alcance, então Python lança um IndexError."
+  },
+  {
+    "concept": "Vetores (em Python: lista)",
+    "candidate": 3,
+    "snippet": "lista = [1, 2, 3, 4, 5]\nfor i in range(len(lista)):\n    print(lista[i])",
+    "question": "Na sua entrega 4, linha 3: `for i in range(len(lista)):`. Por que essa linha é usada?",
+    "expected_answer": "Essa linha itera sobre os índices da lista para acessar cada elemento. O `range(len(lista))` gera uma sequência de números de 0 até o tamanho da lista menos um, permitindo que o loop acesse cada posição da lista."
+  }
+]

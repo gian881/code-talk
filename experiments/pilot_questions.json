@@ -1,0 +1,16 @@
+[
+  {
+    "concept": "Estrutura Condicional",
+    "candidate": 2,
+    "snippet": "if idade >= 18:\n    print('Maior de idade')\nelse:\n    print('Menor de idade')",
+    "question": "Por que o bloco 'else' é necessário nesse trecho?",
+    "expected_answer": "O bloco 'else' é necessário para tratar o caso em que a condição 'idade >= 18' não é verdadeira. Sem ele, o código não informaria o usuário que a pessoa é menor de idade."
+  },
+  {
+    "concept": "Vetores (em Python: lista)",
+    "candidate": 2,
+    "snippet": "vetor = [1, 2, 3, 4, 5]\nprint(vetor[5])",
+    "question": "Na linha 2, `print(vetor[5])`. Por que essa linha causa um erro?",
+    "expected_answer": "A lista tem índices de 0 a 4. O índice 5 está fora do alcance, então Python lança um IndexError."
+  }
+]
